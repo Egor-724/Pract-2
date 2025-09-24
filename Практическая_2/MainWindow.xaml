@@ -1,0 +1,69 @@
+﻿<Window x:Class="Практическая_2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Практическая_2"
+        mc:Ignorable="d"
+             Title="Практическая 2" Height="400" Width="750" ResizeMode="NoResize" SizeToContent="WidthAndHeight">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <Menu VerticalAlignment="Top" Grid.ColumnSpan="2">
+            <MenuItem Header="Файл">
+                <MenuItem Header="Выход" Click="btn_Close_Click"/>
+                <MenuItem Header="Сохранить" Click="btn_save_Click"/>
+                <MenuItem Header="Открыть" Click="btn_open_Click"/>
+            </MenuItem>
+            <MenuItem Header="Справка">
+                <MenuItem Header="О программе" Click="btn_inf_Click"/>
+            </MenuItem>
+            <MenuItem Header="Команды">
+                <MenuItem Header="Очистить список" Click="miCleanLB_Click"/>
+                <MenuItem Header="Очистить всё" Click="miCleanAll_Click"/>
+            </MenuItem>
+        </Menu>
+
+        <DataGrid x:Name="DataGrid" Grid.ColumnSpan="12" Margin="0,20,0,0" 
+                  AutoGenerateColumns="True" CanUserAddRows="False" CanUserDeleteRows="False" CellEditEnding="DataGrid_CellEditEnding"/>
+
+        <StackPanel Grid.Row="1">
+            <GroupBox Header="Матрица" Height="100" Width="350">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+                    <TextBox x:Name="tbColumnCount" Width="120"/>
+                    <Label Content="- Кол-во строк" Grid.Column="1"/>
+                    <TextBox x:Name="tbDiapozon" Width="120" Grid.Row="1"/>
+                    <Label Content="- Кол-во столбцов" Grid.Column="1" Grid.Row="1"/>
+                </Grid>
+            </GroupBox>
+            <Button x:Name="btnFull" Content="Заполнить" Margin="0,10,0,5" Width="100" Click="btnFull_Click"/>
+            <Button x:Name="btnCreate" Content="Создать" Margin="0,5,0,10" Width="100" Click="btnCreate_Click"/>
+        </StackPanel>
+
+        <StackPanel Grid.Column="1" Grid.Row="1">
+            <GroupBox Height="100" Header="Решение">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button x:Name="tbcalc" Content="Решение" Width="100" Margin="10,0" Click="tbcalc_Click"/>
+                    <TextBox x:Name="tb_rez" Width="200" IsReadOnly="True" TextWrapping="Wrap"/>
+                </StackPanel>
+            </GroupBox>
+            <Button x:Name="btn_Clearrez" Content="Очистить" Width="100" Margin="0,10" Click="btn_Clearrez_Click_1"/>
+            <Button x:Name="btn_Close" Content="Выход" Width="100" Click="btn_Close_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
